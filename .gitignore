@@ -1,0 +1,17 @@
+# WorkBuddy 本地状态与缓存
+.workbuddy/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 环境变量
+.env
+.env.*
+!.env.example

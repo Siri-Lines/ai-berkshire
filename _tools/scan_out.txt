@@ -1,0 +1,152 @@
+### bottleneck-hunter.md
+  L3: 对 $ARGUMENTS 超级趋势执行供应链瓶颈扫描与套利机会挖掘。
+  L104: 对每个确认的超级趋势执行类似拆解。使用WebSearch搜索：
+  L162: - WebSearch "{瓶颈环节} supplier listed company"
+  L163: - WebSearch "{瓶颈环节} manufacturer stock"
+  L164: - WebSearch "{瓶颈产品} market share company"
+  L203: **台股标的取数**：供应链扫描常命中台股（4位数字代码，如 2330、3661），其行情/PER/市值/月营收统一用 `python3 tools/twstock_data.py`（FinMind 数据源，用法见 `skills/financial-data.md` 台股章节）。台股每月10日前强制披露上月营收，月营收同比是验证瓶颈"量
+
+### deep-company-series.md
+  L3: 为 $ARGUMENTS 撰写一个《看懂XX》深度长文系列（3-8 篇，按公司复杂度定，见"篇数适配"），发布在公众号/视频号等公开渠道。**核心 IP 不是"会写"，而是"会改"——99% 的财经文章在违反本 skill 的事实核查标准**。
+
+### earnings-review.md
+  L3: 对 $ARGUMENTS 进行财报精读分析。
+  L82: python3 tools/financial_rigor.py cross-validate \
+  L86: python3 tools/financial_rigor.py verify-market-cap \
+  L90: python3 tools/financial_rigor.py verify-valuation \
+  L199: python3 tools/report_audit.py extract \
+  L205: python3 tools/report_audit.py verdict \
+
+### earnings-team.md
+  L3: 对 $ARGUMENTS 进行团队化财报精读分析。四位大师并行解读财报，编辑润色成文，读者评审把关质量，最终产出可直接发布的公众号文章。
+  L111: python3 tools/financial_rigor.py cross-validate \
+  L136: python3 tools/financial_rigor.py verify-market-cap \
+  L138: python3 tools/financial_rigor.py verify-valuation \
+  L140: python3 tools/financial_rigor.py three-scenario \
+  L417: python3 tools/report_audit.py extract \
+  L420: python3 tools/report_audit.py verdict \
+
+### era-alpha.md
+  L3: 对 $ARGUMENTS 行业/方向执行"时代α四步法"：建立行业认知地图 → 自问核心问题 → 全方位验证 → 持有到拐点。目标是找出当下最核心高增长行业中真正有定价权、有壁垒、能持续跑赢同行的 α 企业，并给出介入与退出纪律。
+
+### financial-data.md
+  L43: python3 tools/twstock_data.py quote 2330        # 最新行情 + PER/PBR/殖利率 + 市值验算
+  L44: python3 tools/twstock_data.py valuation 2330    # 估值指标 + PER一年区间 + 52周高低
+  L45: python3 tools/twstock_data.py financials 2330   # 近5年年度核心财务（营收/毛利率/归母净利/EPS/ROE）
+  L46: python3 tools/twstock_data.py revenue 2330      # 近13个月月营收及同比
+  L47: python3 tools/twstock_data.py dividend 2330     # 近年股利政策（现金/股票股利、除息日）
+  L48: python3 tools/twstock_data.py search 台積        # 搜索股票代码（注意台股名称为繁体）
+
+### income-investment.md
+  L3: Analyze `$ARGUMENTS` to answer:
+  L41: 5. Use `python3 tools/financial_rigor.py` for exact payout, yield, valuation, market-cap, portfolio-income, and scenario arithmetic. Never rely on mental arithmetic for a
+  L182: python3 tools/report_audit.py extract --report reports/{company}-income-investment-{YYYYMMDD}.md
+  L184: python3 tools/report_audit.py verdict --results '<verified JSON>' --report {company}-income-investment-{YYYYMMDD}.md
+
+### industry-funnel.md
+  L3: 对 $ARGUMENTS 行业/方向执行漏斗式价值投资筛选，从全市场扫描逐层精选到 3 家终选标的。
+  L283: python3 tools/report_audit.py extract \
+  L289: python3 tools/report_audit.py verdict \
+
+### industry-research.md
+  L3: 对 $ARGUMENTS 行业进行系统化产业链投资研究。
+  L257: python3 tools/report_audit.py extract \
+  L263: python3 tools/report_audit.py verdict \
+
+### investment-checklist.md
+  L3: 对 $ARGUMENTS 执行巴菲特价值投资买入前 Checklist 分析。
+  L11: 从 $ARGUMENTS 中解析出所有公司名称/代码。对每家公司确定：
+  L72: python3 tools/financial_rigor.py verify-valuation \
+  L148: python3 tools/financial_rigor.py three-scenario \
+
+### investment-research.md
+  L3: 对 $ARGUMENTS 进行系统化投资研究分析。
+  L70: python3 tools/financial_rigor.py verify-market-cap \
+  L76: python3 tools/financial_rigor.py cross-validate \
+  L83: python3 tools/financial_rigor.py verify-valuation \
+  L165: python3 tools/financial_rigor.py three-scenario \
+  L196: python3 tools/terminal_value.py audit \
+  L218: python3 tools/terminal_value.py pe --roic {ROIC} --g {g} --r {r}
+  L221: python3 tools/terminal_value.py irr \
+  L281: python3 tools/report_audit.py extract \
+  L293: python3 tools/report_audit.py verdict \
+  L306: python3 tools/terminal_value.py audit \
+
+### investment-team.md
+  L3: 对 $ARGUMENTS 进行团队化投资研究分析。使用 Team 工具创建真正的多Agent并行研究团队。
+  L34: ### 第一步¾：WebSearch 权限预检（关键 · 避免 Agent 静默退化）
+  L36: 在创建团队、启动任何后台 Agent **之前**，必须先确认 WebSearch 权限已放行。
+  L38: **为什么必须预检**：本 skill 用 `run_in_background: true` 启动 4 个后台子 Agent，而**后台 Agent 无法向用户弹出交互式权限确认**。若 `WebSearch` 未在 `.claude/settings.local.json` 的 `permissions.allow` 白名单中，子 A
+  L41: 1. 用 Bash 检查白名单是否含 WebSearch：
+  L43: grep -l '"WebSearch"' .claude/settings.local.json ~/.claude/settings.local.json 2>/dev/null
+  L46: > ⚠️ 检测到 WebSearch 未在权限白名单中。后台研究 Agent 无法联网，会退化成仅凭训练知识作答。请先在 `.claude/settings.local.json` 的 `permissions.allow` 加入 `"WebSearch"`（或运行 `/permissions` 勾选），再重跑本命令。
+  L51: 使用 TeamCreate 创建团队：
+  L57: 使用 TaskCreate 创建以下4个任务（每个都要有 subject、description、activeForm）：
+  L80: - 市值验算：`python3 tools/financial_rigor.py verify-market-cap --price {价格} --shares {股本} --reported {报告市值} --currency {币种}`
+  L81: - 估值验算：`python3 tools/financial_rigor.py verify-valuation --price {价格} --eps {EPS} --bvps {每股净资产}`
+  L82: - 关键数据交叉验证：`python3 tools/financial_rigor.py cross-validate --field {字段} --values '{JSON}' --unit {单位}`
+  L83: - 三情景估值：`python3 tools/financial_rigor.py three-scenario --price {价格} --eps {EPS} --shares {股本亿} --growth {乐观} {中性} {悲观} --pe {乐观PE} {中性PE} {悲观PE}`
+  L114: - `subagent_type`: `general-purpose`
+  L115: - `run_in_background`: `true`
+  L130: - 使用 WebSearch 搜索最新公开信息（财报、行业报告、新闻）
+  L134: - **联网失败禁止伪装**：若 WebSearch 被拦截/不可用，禁止用训练知识冒充联网结果。必须在报告顶部醒目标注「⚠️ 本报告未能联网，基于训练知识（截止日期 X），置信度降级」，并如实告知 team-lead，由其决定是否中止研究
+  L143: 2. 通过 SendMessage 把完整分析报告发送给 team-lead（type: "message", recipient: "team-lead"）
+  L154: 全部报告收到后，向4个Agent发送 shutdown_request（使用 SendMessage，type: "shutdown_request"）。
+  L203: python3 tools/report_audit.py extract \
+  L209: python3 tools/report_audit.py verdict \
+  L223: 2. **Agent通过SendMessage汇报**——不是文件协作，是消息通信
+  L224: 3. **数据准确性**——要求Agent使用WebSearch搜索最新数据，关键数据交叉验证
+
+### management-deep-dive.md
+  L3: 对 $ARGUMENTS 进行管理层深度研究。
+  L27: 使用 WebSearch 确认以下关键人物：
+
+### news-pulse.md
+  L8: 对 $ARGUMENTS 进行最近新闻侦察与异动归因。**这不是深度投研，是情报快速响应**——目标是 10 分钟内回答："这家公司最近发生了什么？股价异动的真因是什么？要不要重审投资论文？"
+  L21: 向用户澄清以下信息（如未在 $ARGUMENTS 中提供）：
+  L46: 使用 TeamCreate 创建团队：
+  L52: 使用 TaskCreate 创建以下 4 个任务：
+  L99: 4. **大 V 观点**：可调用 `python3 tools/xueqiu_scraper.py` 抓段永平等大 V 最近相关发言
+  L101: - 命令示例：`python3 tools/xueqiu_scraper.py --user-id 1247347556 --keywords {公司名},{股票代码} --output /tmp/dyp-{公司名}.md`
+  L110: - `subagent_type`: `general-purpose`
+  L111: - `run_in_background`: `true`
+  L130: - 优先使用 WebSearch 搜索时效性查询（关键词加日期或"最近"、"latest"、"2026"）
+  L131: - 关键事件用 WebFetch 精读原始来源（公告原文、财报、监管文件）
+  L145: 2. 通过 SendMessage 把完整侦察报告发送给 team-lead（type: "message", recipient: "team-lead"）
+  L152: - 全部到齐后，通过 SendMessage 向 4 个 Agent 发送 shutdown_request
+
+### portfolio-review.md
+  L3: 对 $ARGUMENTS 执行投资组合审视与优化。
+  L39: 使用 Task 工具启动后台 Agent，通过 WebSearch 为每个持仓并行获取：
+
+### private-company-research.md
+  L3: 对 $ARGUMENTS 进行团队化深度研究分析。专为蚂蚁集团、小红书、SpaceX、Stripe 等未上市公司设计。
+  L57: 使用 TeamCreate 创建团队：
+  L63: 使用 TaskCreate 创建以下6个任务（每个都要有 subject、description、activeForm）：
+  L792: - `subagent_type`: `general-purpose`
+  L793: - `run_in_background`: `true`
+  L812: 1. 使用 WebSearch 搜索最新公开信息，每个维度至少搜索3-5次，用不同关键词组合
+  L822: 4. 使用 WebFetch 获取关键文章的全文（不要只看搜索摘要）
+
+### quality-screen.md
+  L3: 对 $ARGUMENTS 执行去劣指标筛选，快速排除不符合一流公司标准的标的。
+  L73: 1. 用 WebSearch 搜索该行业/市场/主题下的主要上市公司
+  L83: 为每家公司启动独立后台Agent，使用 WebSearch 搜索以下数据：
+
+### thesis-drift.md
+  L3: 对 $ARGUMENTS 执行投资论文漂移检测。
+  L29: 解析 `$ARGUMENTS`：
+  L73: python3 tools/financial_rigor.py verify-valuation \
+  L83: python3 tools/financial_rigor.py verify-market-cap --price {价格} --shares {股本} --reported {报告市值} --currency {币种}
+  L84: python3 tools/financial_rigor.py cross-validate --field {字段} --values '{JSON}' --unit {单位}
+  L85: python3 tools/financial_rigor.py three-scenario --price {价格} --eps {EPS} --shares {股本亿} --growth {乐观} {中性} {悲观} --pe {乐观PE} {中性PE} {悲观PE}
+  L86: python3 tools/financial_rigor.py calc --expr '{精确算式}'
+
+### thesis-tracker.md
+  L3: 对 $ARGUMENTS 执行投资论文追踪检查。
+  L38: 使用 WebSearch 获取当前股价、估值指标（PE/PB/股息率）、最新财报核心数据，用于填写估值锚点。如果已有该公司的 `/investment-research` 或 `/investment-team` 报告，优先从中读取。
+  L118: 使用 WebSearch 收集：
+
+### wechat-article.md
+  L3: 对 $ARGUMENTS 进行深度研究，产出一篇可直接发布的微信公众号文章。三个Agent各司其职：作者写深度初稿，编辑精修结构和表达，读者从目标受众视角审读。
+

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 17,
+    "label": "营收增速 · 2022",
+    "reported_value": 29.2,
+    "unit": "%",
+    "fetched_value": 29.24,
+    "fetched_source": "东方财富 ashare_data.financials 2022年报",
+    "fetched_value2": 29.24,
+    "fetched_source2": "公司2022年年度报告"
+  },
+  {
+    "id": 19,
+    "label": "营收增速 · 2024",
+    "reported_value": 43.8,
+    "unit": "%",
+    "fetched_value": 43.82,
+    "fetched_source": "东方财富 ashare_data.financials 2024年报",
+    "fetched_value2": 43.82,
+    "fetched_source2": "公司2024年年度报告"
+  },
+  {
+    "id": 24,
+    "label": "归母净利（亿） · 2023",
+    "reported_value": -2.41,
+    "unit": "亿",
+    "fetched_value": -2.41,
+    "fetched_source": "东方财富 ashare_data.financials 2023年报",
+    "fetched_value2": -2.41,
+    "fetched_source2": "巨潮资讯 2023年年度报告"
+  },
+  {
+    "id": 39,
+    "label": "ROE（加权） · 2023",
+    "reported_value": -133.36,
+    "unit": "%",
+    "fetched_value": -133.36,
+    "fetched_source": "东方财富 ashare_data.financials 2023年报",
+    "fetched_value2": -133.36,
+    "fetched_source2": "公司2023年年度报告"
+  },
+  {
+    "id": 50,
+    "label": "高德红外 · 2025 营收",
+    "reported_value": 46.19,
+    "unit": "亿",
+    "fetched_value": 46.19,
+    "fetched_source": "高德红外2025年年度报告",
+    "fetched_value2": 46.19,
+    "fetched_source2": "东方财富 002414 财务数据"
+  },
+  {
+    "id": 58,
+    "label": "富吉瑞 · 2025 营收",
+    "reported_value": 2.1,
+    "unit": "亿",
+    "fetched_value": 2.1,
+    "fetched_source": "富吉瑞2025年年度报告",
+    "fetched_value2": 2.1,
+    "fetched_source2": "东方财富 688272 财务数据"
+  },
+  {
+    "id": 68,
+    "label": "PB(LF) · 光智科技",
+    "reported_value": 40.18,
+    "unit": "x",
+    "fetched_value": 40.18,
+    "fetched_source": "腾讯行情 ashare_data.quote 300489 (2026-09-20)",
+    "fetched_value2": 40.18,
+    "fetched_source2": "东方财富 F10 300489 估值指标"
+  }
+]
